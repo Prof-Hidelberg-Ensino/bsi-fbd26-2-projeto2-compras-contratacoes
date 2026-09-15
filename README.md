@@ -40,4 +40,4 @@ Os dados serão analisados, modelados e implementados utilizando **PostgreSQL**.
 
 ## LOGS
 
-* *14-09-2023* - foi inserido os códigos utilizado na extração de dados do compras.gov.br de maneira bem comentada.
+* *14-09-2026* - foi inserido os códigos utilizado na extração de dados do compras.gov.br de maneira bem comentada.
