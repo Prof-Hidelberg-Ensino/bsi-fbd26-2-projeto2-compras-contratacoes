@@ -31,12 +31,13 @@ Os dados serão analisados, modelados e implementados utilizando **PostgreSQL**.
 ## Estrutura
 
 * `docs/` — Documentação
-* `dados/` — Dados coletados e tratados
 * `codigo/` — Scripts utilizados no projeto
-* `modelagem/` — Modelagem do banco
-* `sql/` — Scripts SQL
-* `apresentacao/` — Materiais da apresentação
 
 ## Status
 
  Em desenvolvimento.
+
+
+## LOGS
+
+* *14-09-2023* - foi inserido os códigos utilizado na extração de dados do compras.gov.br de maneira bem comentada.
