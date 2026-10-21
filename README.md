@@ -33,6 +33,17 @@ Os dados serão analisados, modelados e implementados utilizando **PostgreSQL**.
 * `docs/` — Documentação
 * `codigo/` — Scripts utilizados no projeto
 
+## Modelagem conceitual
+<img width="3349" height="6365" alt="Modelagem conceitual -- (6 entidades)" src="https://github.com/user-attachments/assets/895eb0b6-d0f0-4fcf-9814-ab0edee0bc65" />
+
+ O modelo foi estruturado a parti da análise exploratória dos dados da API de compras públicas. 
+
+## 📊 Fonte dos Dados
+Os dados utilizados como base para a modelagem conceitual e relacional deste projeto foram extraídos do Portal de Dados Abertos do Governo Federal (Compras.gov.br / PNCP), focando nas contratações e itens consolidados.
+
+*Repositório oficial de dados:** [ https://dadosabertos.compras.gov.br/swagger-ui/index.html?utm_source=chatgpt.com#/ })
+*Arquivos utilizados:** `itens_consolidado.csv` (~2.2 GB) [ https://drive.google.com/file/d/1v6PT_Fw1UrCvWGsjWfjgIWxY1nN4TXmG/view?usp=drivesdk  ]
+
 ## Status
 
  Em desenvolvimento.
