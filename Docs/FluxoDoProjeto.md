@@ -15,12 +15,10 @@
 * Período analisado: **2023 a 2025**.
 * Municípios de interesse:
 
-  * Serra Talhada
-  * Santa Cruz da Baixa Verde
-  * Triunfo
-  * Betânia
-  * Calumbi
-  * Flores
+  * Refice
+  * Belo Jardim
+  * Petrolina
+  * Caruaru
 
 ### Análise preliminar dos arquivos/endpoints
 
