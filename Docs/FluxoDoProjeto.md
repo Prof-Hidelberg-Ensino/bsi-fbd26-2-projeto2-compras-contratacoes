@@ -15,7 +15,7 @@
 * Período analisado: **2023 a 2025**.
 * Municípios de interesse:
 
-  * Refice
+  * Recife
   * Belo Jardim
   * Petrolina
   * Caruaru
