@@ -1,0 +1,6 @@
+﻿codigo_item_catalogo,item,menor,maior,diferenca_pct
+396146,Swab,"0,20","172,00","85900,00"
+614479,Bola esportiva,"2,30","640,00","27726,09"
+604685,Fita,"0,49","90,00","18267,35"
+270140,Biperideno,"0,22","27,3257","12320,77"
+458920,Farinha de mandioca,"2,85","120,99","4145,26"

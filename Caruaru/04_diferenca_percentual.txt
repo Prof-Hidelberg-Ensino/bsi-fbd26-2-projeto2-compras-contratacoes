@@ -1,0 +1,2 @@
+﻿codigo_item_catalogo,item,menor,maior,diferenca_pct
+396146,Swab,"0,20","172,00","85900,00"

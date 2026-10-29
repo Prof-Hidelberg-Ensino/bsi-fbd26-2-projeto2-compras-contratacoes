@@ -1,0 +1,2 @@
+﻿nome_fornecedor,codigo_item_catalogo,item,menor,maior
+ELEVA CAPACITACAO E REPRESENTACAO EDUCACIONAL LTDA,464250,Livro didático,"159,99","185,00"

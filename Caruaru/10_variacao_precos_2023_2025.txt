@@ -1,0 +1,4 @@
+﻿codigo_item_catalogo,item,media_2023,media_2024,media_2025
+620629,Rodo,,"9,18","5,95"
+619853,Luva para procedimento,,"22,50","21,20"
+269972,Compressa de gaze,,"0,42","0,415"

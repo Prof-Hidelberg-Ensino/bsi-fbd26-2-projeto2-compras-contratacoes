@@ -1,0 +1,4 @@
+﻿municipio,indice_preco,registros
+Caruaru,"1,000000",18
+Cajapió,"0,805042",4
+Dona Inês,"0,776291",2

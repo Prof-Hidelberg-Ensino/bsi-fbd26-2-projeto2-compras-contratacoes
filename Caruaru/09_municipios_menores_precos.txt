@@ -1,0 +1,4 @@
+﻿municipio,indice_preco,registros
+Silves,"0,025848",2
+Curitiba,"0,393896",8
+Mercedes,"0,491363",1

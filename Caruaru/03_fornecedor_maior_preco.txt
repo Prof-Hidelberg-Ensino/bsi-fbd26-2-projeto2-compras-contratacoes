@@ -1,0 +1,2 @@
+﻿codigo_item_catalogo,descricao_resumida,nome_fornecedor,preco
+396146,Swab,MEDICAL MERCANTIL DE APARELHAGEM MEDICA LTDA,"172,00"
