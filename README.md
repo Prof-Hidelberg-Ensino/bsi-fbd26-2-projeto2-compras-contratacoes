@@ -37,7 +37,7 @@ Os dados serão analisados, modelados e implementados utilizando **PostgreSQL**.
 <img width="1405" height="799" alt="DER_Compras Públicas" src="https://github.com/user-attachments/assets/3bb7cf77-880e-413d-8969-cf573149e5f2" />
 
 
- O modelo foi estruturado a parti da análise exploratória dos dados da API de compras públicas. 
+ O modelo foi estruturado a partir da análise exploratória dos dados da API de compras públicas. 
 
 ## 📊 Fonte dos Dados
 Os dados utilizados como base para a modelagem conceitual e relacional deste projeto foram extraídos do Portal de Dados Abertos do Governo Federal (Compras.gov.br / PNCP), focando nas contratações e itens consolidados.
