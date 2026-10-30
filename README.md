@@ -34,7 +34,8 @@ Os dados serão analisados, modelados e implementados utilizando **PostgreSQL**.
 * `codigo/` — Scripts utilizados no projeto
 
 ## Modelagem conceitual
-<img width="3349" height="6365" alt="Modelagem conceitual -- (6 entidades)" src="https://github.com/user-attachments/assets/895eb0b6-d0f0-4fcf-9814-ab0edee0bc65" />
+<img width="1405" height="799" alt="DER_Compras Públicas" src="https://github.com/user-attachments/assets/3bb7cf77-880e-413d-8969-cf573149e5f2" />
+
 
  O modelo foi estruturado a parti da análise exploratória dos dados da API de compras públicas. 
 
