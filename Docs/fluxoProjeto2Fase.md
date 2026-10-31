@@ -88,6 +88,28 @@ Dessa forma, o DER não foi elaborado de maneira isolada. Sua estrutura foi pens
 
 É importante destacar que o modelo conceitual fornece a estrutura necessária para realizar essas consultas. Os resultados numéricos serão obtidos posteriormente, por meio da implementação do banco de dados e da execução das consultas.
 
+### 3.1. Como o modelo apresentado responde às perguntas da Fase 01?
+
+O modelo conceitual desenvolvido foi estruturado para atender às perguntas estabelecidas na primeira fase, organizando as informações necessárias para realizar consultas e análises sobre os preços praticados nas contratações públicas municipais.
+
+Isso é possível por meio dos relacionamentos entre as entidades, que permitem cruzar informações de diferentes partes do banco de dados.
+
+A estrutura responde às perguntas da seguinte maneira:
+
+- **Comparação de preços:** o relacionamento entre ITEM_CONTRATAÇÃO, FORNECEDOR e RESULTADO permite consultar os valores praticados por diferentes fornecedores para um mesmo item, possibilitando identificar o menor preço, o maior preço e calcular a média.
+
+- **Comparação entre municípios:** o relacionamento entre MUNICÍPIO, ÓRGÃO_PÚBLICO e CONTRATAÇÃO permite identificar em quais municípios ocorreram as compras e relacionar essas informações aos itens e aos respectivos preços.
+
+- **Análise dos fornecedores:** a entidade FORNECEDOR, relacionada aos resultados e às contratações, permite identificar quais fornecedores participaram das compras, quantos contratos estão associados a eles e quais preços praticaram.
+
+- **Análise da variação dos preços:** os atributos relacionados aos anos e às datas das contratações, juntamente com os valores registrados nos resultados, permitem comparar os preços ao longo do período de 2023 a 2025.
+
+- **Identificação de diferenças de preços:** a relação entre CATÁLOGO_ITEM, ITEM_CONTRATAÇÃO e RESULTADO permite agrupar produtos ou serviços correspondentes e comparar seus valores, considerando também suas unidades de medida.
+
+Portanto, o DER estabelece uma estrutura integrada na qual as informações de municípios, órgãos públicos, contratações, itens, fornecedores e resultados podem ser relacionadas para responder às questões da pesquisa.
+
+É importante destacar que o modelo conceitual representa a organização necessária para essas consultas, enquanto os cálculos de médias, diferenças percentuais, rankings e identificação de preços fora do padrão serão realizados posteriormente, por meio de consultas ao banco de dados implementado.
+
 ## 4. Análise e organização dos dados
 
 As observações realizadas na primeira fase também foram consideradas durante a elaboração do modelo.
