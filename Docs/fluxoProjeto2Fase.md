@@ -14,16 +14,18 @@ Já na segunda fase, o trabalho avançou para uma definição mais específica d
 
 ### 2.1 Atualização dos municípios analisados
 
-Uma das principais alterações foi a definição dos municípios que serão considerados na análise.
+Uma das principais mudanças realizadas entre a primeira e a segunda fase foi a alteração dos municípios considerados na pesquisa.
 
-Na primeira fase, os municípios foram apresentados como parte da delimitação inicial da pesquisa. Para a segunda fase, o grupo definiu como foco os seguintes municípios de Pernambuco:
+Inicialmente, na primeira fase, o grupo havia selecionado outros municípios para realizar a análise das contratações públicas(Santa Cruz da Baixa Verde, Serra Talhada,triunfo, Carnaíba). Entretanto, durante a exploração dos arquivos obtidos no Portal Nacional de Contratações Públicas (PNCP), foi identificado que não havia dados suficientes referentes aos municípios inicialmente escolhidos para atender aos objetivos da pesquisa.
+
+Diante dessa limitação, o grupo decidiu atualizar a delimitação geográfica do projeto, selecionando quatro municípios de Pernambuco que apresentaram maior adequação aos dados disponíveis:
 
 - Belo Jardim;
 - Caruaru;
 - Petrolina;
 - Recife.
 
-Essa definição permite delimitar melhor a coleta e a análise dos dados, possibilitando comparações entre os preços praticados nas contratações públicas desses municípios.
+Essa alteração foi necessária para adequar a pesquisa à disponibilidade dos dados reais, permitindo dar continuidade ao projeto e viabilizar as comparações de preços entre fornecedores e contratações públicas municipais.
 
 ### 2.2 Refinamento do subtema
 
@@ -57,7 +59,6 @@ O modelo conceitual foi estruturado com as seguintes entidades:
 - **ITEM_CONTRATAÇÃO:** registra os itens pertencentes a cada contratação, incluindo quantidades e valores.
 - **CATÁLOGO_ITEM:** organiza a identificação e a padronização dos produtos e serviços.
 - **FORNECEDOR:** representa os fornecedores participantes das contratações.
-- **RESULTADO:** representa as informações relacionadas aos resultados e aos preços praticados.
 
 Também foram definidos os relacionamentos entre essas entidades, considerando suas respectivas cardinalidades mínimas e máximas.
 
@@ -96,19 +97,19 @@ Isso é possível por meio dos relacionamentos entre as entidades, que permitem 
 
 A estrutura responde às perguntas da seguinte maneira:
 
-- **Comparação de preços:** o relacionamento entre ITEM_CONTRATAÇÃO, FORNECEDOR e RESULTADO permite consultar os valores praticados por diferentes fornecedores para um mesmo item, possibilitando identificar o menor preço, o maior preço e calcular a média.
+- **Comparação de preços:** o relacionamento `FORNECE`, que conecta as entidades FORNECEDOR e ITEM_CONTRATAÇÃO, possui atributos como `Valor_Unitário_Resultado` e `Valor_Total_Resultado`. Essas informações permitem comparar os preços praticados por diferentes fornecedores para um mesmo item, identificando o menor e o maior valor e calculando médias.
 
-- **Comparação entre municípios:** o relacionamento entre MUNICÍPIO, ÓRGÃO_PÚBLICO e CONTRATAÇÃO permite identificar em quais municípios ocorreram as compras e relacionar essas informações aos itens e aos respectivos preços.
+- **Comparação entre municípios:** os relacionamentos `CONTÉM`, `REALIZA` e `POSSUI` permitem acompanhar a ligação entre MUNICÍPIO, ÓRGÃO_PÚBLICO, CONTRATAÇÃO e ITEM_CONTRATAÇÃO, possibilitando identificar os municípios envolvidos e relacionar suas contratações aos respectivos itens e preços.
 
-- **Análise dos fornecedores:** a entidade FORNECEDOR, relacionada aos resultados e às contratações, permite identificar quais fornecedores participaram das compras, quantos contratos estão associados a eles e quais preços praticaram.
+- **Análise dos fornecedores:** a entidade FORNECEDOR, por meio do relacionamento `FORNECE`, permite identificar quais fornecedores estão associados aos itens das contratações, comparar seus preços e analisar sua participação nas compras públicas.
 
-- **Análise da variação dos preços:** os atributos relacionados aos anos e às datas das contratações, juntamente com os valores registrados nos resultados, permitem comparar os preços ao longo do período de 2023 a 2025.
+- **Análise da variação dos preços:** os atributos relacionados ao ano e às datas das contratações, juntamente com os valores registrados no relacionamento `FORNECE`, permitem comparar os preços dos itens ao longo do período de 2023 a 2025.
 
-- **Identificação de diferenças de preços:** a relação entre CATÁLOGO_ITEM, ITEM_CONTRATAÇÃO e RESULTADO permite agrupar produtos ou serviços correspondentes e comparar seus valores, considerando também suas unidades de medida.
+- **Identificação de diferenças de preços:** o relacionamento `PADRONIZA`, entre ITEM_CONTRATAÇÃO e CATÁLOGO_ITEM, permite associar os itens aos seus respectivos códigos de catálogo, facilitando a identificação de produtos e serviços correspondentes e a comparação de seus valores, considerando também as unidades de medida disponíveis nos dados.
 
-Portanto, o DER estabelece uma estrutura integrada na qual as informações de municípios, órgãos públicos, contratações, itens, fornecedores e resultados podem ser relacionadas para responder às questões da pesquisa.
+Portanto, o DER estabelece uma estrutura integrada na qual as informações de municípios, órgãos públicos, contratações, itens, fornecedores e preços podem ser relacionadas para responder às questões levantadas na primeira fase.
 
-É importante destacar que o modelo conceitual representa a organização necessária para essas consultas, enquanto os cálculos de médias, diferenças percentuais, rankings e identificação de preços fora do padrão serão realizados posteriormente, por meio de consultas ao banco de dados implementado.
+É importante destacar que o modelo conceitual representa a organização necessária para essas consultas. Os cálculos de médias, diferenças percentuais, rankings e identificação de preços fora do padrão serão realizados posteriormente, por meio da implementação do banco de dados e da execução das consultas.
 
 ## 4. Análise e organização dos dados
 
