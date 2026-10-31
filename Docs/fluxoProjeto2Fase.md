@@ -138,7 +138,7 @@ Até o momento, foram desenvolvidas as seguintes atividades:
 6. Elaboração do Modelo Entidade-Relacionamento (DER).
 7. Definição das cardinalidades mínimas e máximas dos relacionamentos.
 8. Verificação da relação entre o modelo conceitual e as perguntas que o banco de dados deverá responder.
-9. Início da organização do dicionário conceitual de dados.
+9. Elaboração e entrega do dicionário conceitual de dados.
 
 ## 6. Considerações finais
 
