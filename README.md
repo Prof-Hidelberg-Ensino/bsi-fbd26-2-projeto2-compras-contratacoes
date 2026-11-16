@@ -68,3 +68,13 @@ Os dados utilizados como base para a modelagem conceitual e relacional deste pro
 - `itens_contratacoes_2023.csv`
 -  `Itens_contratacoes_2024.csv`
 - `Itens_contratacoes_2025.csv`
+
+  ## Dump do Banco de Dados
+
+O backup completo do banco de dados, contendo a estrutura
+e os dados importados.
+
+- **Arquivo:** banco_compras_publicas.sql
+- **Formato:** SQL (Plain)
+- **Tamanho:** aproximadamente 2,8 GB
+- **Link do Dump:** (https://drive.google.com/file/d/17t92u3nogQGu2oqnwKI-XQQuv8ZIAqcq/view?usp=drive_link)
