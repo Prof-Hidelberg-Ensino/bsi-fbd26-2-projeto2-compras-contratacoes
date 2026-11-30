@@ -12,11 +12,14 @@ CREATE TABLE public.municipio (
 );
 
 -- 2. ÓRGÃO PÚBLICO (pertence a um município)
+--    esfera e poder vêm do PNCP (ex.: F = federal, E = executivo)
 CREATE TABLE public.orgao (
   codigo_unidade text PRIMARY KEY,
   cnpj_orgao     text,
   razao_social   text,
   nome_unidade   text,
+  esfera         text,
+  poder          text,
   codigo_ibge    text REFERENCES public.municipio(codigo_ibge)
 );
 
@@ -26,7 +29,17 @@ CREATE TABLE public.fornecedor (
   nome_fornecedor   text
 );
 
--- 4. CONTRATAÇÃO (realizada por um órgão)
+-- 4. CATÁLOGO DE ITENS (padroniza o mesmo produto/serviço entre compras)
+CREATE TABLE public.catalogo_item (
+  codigo_item_catalogo     text PRIMARY KEY,
+  material_ou_servico      char(1),
+  material_ou_servico_nome text,
+  codigo_pdm               text,
+  codigo_ncm               text
+);
+
+-- 5. CONTRATAÇÃO (realizada por um órgão)
+--    Chave primária: id_compra. Chave candidata alternativa: numero_controle_pncp
 CREATE TABLE public.contratacao (
   id_compra              text PRIMARY KEY,
   numero_controle_pncp   text,
@@ -37,24 +50,27 @@ CREATE TABLE public.contratacao (
   valor_total_estimado   numeric(18,2),
   valor_total_homologado numeric(18,2),
   data_publicacao        timestamp,
-  codigo_unidade         text REFERENCES public.orgao(codigo_unidade)
+  codigo_unidade         text REFERENCES public.orgao(codigo_unidade),
+  CONSTRAINT uq_contratacao_pncp UNIQUE (numero_controle_pncp)
 );
 
--- 5. ITEM DA CONTRATAÇÃO (pertence a uma contratação)
---    codigo_item_catalogo identifica o mesmo produto/serviço entre compras
+-- 6. ITEM DA CONTRATAÇÃO (pertence a uma contratação e a um item do catálogo)
+--    Chave primária: id_compra_item. Chave candidata alternativa: (id_compra, numero_item_pncp)
 CREATE TABLE public.item_contratacao (
   id_compra_item          text PRIMARY KEY,
   id_compra               text REFERENCES public.contratacao(id_compra),
   numero_item_pncp        int,
   descricao_resumida      text,
   codigo_item_catalogo    text,
-  material_ou_servico     text,
   unidade_medida          text,
   quantidade              numeric(18,4),
-  valor_unitario_estimado numeric(18,4)
+  valor_unitario_estimado numeric(18,4),
+  CONSTRAINT fk_item_catalogo
+    FOREIGN KEY (codigo_item_catalogo) REFERENCES public.catalogo_item(codigo_item_catalogo),
+  CONSTRAINT uq_item_compra_numero UNIQUE (id_compra, numero_item_pncp)
 );
 
--- 6. RESULTADO DO ITEM (relação N para N entre item e fornecedor)
+-- 7. RESULTADO DO ITEM (relação N para N entre item e fornecedor)
 --    Guarda o preço efetivamente praticado
 CREATE TABLE public.resultado_item (
   id_compra_item           text REFERENCES public.item_contratacao(id_compra_item),
@@ -66,6 +82,16 @@ CREATE TABLE public.resultado_item (
   data_resultado           timestamp,
   PRIMARY KEY (id_compra_item, codigo_fornecedor)
 );
+
+-- =====================================================================
+-- ÍNDICES (aceleram junções e filtros das consultas)
+-- =====================================================================
+CREATE INDEX idx_item_catalogo    ON public.item_contratacao (codigo_item_catalogo);
+CREATE INDEX idx_item_compra      ON public.item_contratacao (id_compra);
+CREATE INDEX idx_resultado_forn   ON public.resultado_item (codigo_fornecedor);
+CREATE INDEX idx_contratacao_unid ON public.contratacao (codigo_unidade);
+CREATE INDEX idx_contratacao_ano  ON public.contratacao (ano);
+CREATE INDEX idx_orgao_municipio  ON public.orgao (codigo_ibge);
 
 -- =====================================================================
 -- VIEW usada nas consultas das perguntas do trabalho
