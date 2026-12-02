@@ -1,88 +1,128 @@
+## Projeto lógico
 
-# Dicionário de Dados — Projeto PNCP
+### Modelo relacional
 
-## 1. MUNICIPIO
+Notação: **PK** = chave primária, **FK** = chave estrangeira, **UK** = chave candidata alternativa (`UNIQUE`).
 
-| Atributo | Tipo de dado | Chave | Obrigatório | Descrição |
+```
+municipio        (codigo_ibge PK, nome, uf)
+orgao            (codigo_unidade PK, cnpj_orgao, razao_social, nome_unidade, esfera, poder,
+                  codigo_ibge FK -> municipio)
+fornecedor       (codigo_fornecedor PK, nome_fornecedor)
+catalogo_item    (codigo_item_catalogo PK, material_ou_servico, material_ou_servico_nome,
+                  codigo_pdm, codigo_ncm)
+contratacao      (id_compra PK, numero_controle_pncp UK, ano, modalidade, objeto_compra, situacao,
+                  valor_total_estimado, valor_total_homologado, data_publicacao,
+                  codigo_unidade FK -> orgao)
+item_contratacao (id_compra_item PK, (id_compra, numero_item_pncp) UK, numero_item_pncp,
+                  descricao_resumida, unidade_medida, quantidade, valor_unitario_estimado,
+                  id_compra FK -> contratacao,
+                  codigo_item_catalogo FK -> catalogo_item)
+resultado_item   ((id_compra_item, codigo_fornecedor) PK, quantidade_resultado,
+                  valor_unitario_resultado, valor_total_resultado, situacao_item, data_resultado,
+                  id_compra_item FK -> item_contratacao,
+                  codigo_fornecedor FK -> fornecedor)
+```
+
+### Relacionamentos e cardinalidades
+
+| Relacionamento | Cardinalidade | Implementação |
+|---|---|---|
+| Município contém Órgão Público | 1 : N | `orgao.codigo_ibge` referencia `municipio` |
+| Órgão Público realiza Contratação | 1 : N | `contratacao.codigo_unidade` referencia `orgao` |
+| Contratação possui Item | 1 : N | `item_contratacao.id_compra` referencia `contratacao` |
+| Catálogo padroniza Item | 1 : N | `item_contratacao.codigo_item_catalogo` referencia `catalogo_item` |
+| Item é fornecido por Fornecedor | N : N | tabela associativa `resultado_item` (guarda o preço praticado) |
+
+Um item pode existir sem resultado (por exemplo, licitação em andamento ou cancelada), por isso o lado do resultado é opcional.
+
+### Chaves candidatas
+
+- **`contratacao`:** `id_compra` e `numero_controle_pncp` identificam a contratação. `id_compra` é a chave primária e `numero_controle_pncp` é declarada `UNIQUE`.
+- **`item_contratacao`:** `id_compra_item` e o par (`id_compra`, `numero_item_pncp`) identificam o item. `id_compra_item` é a chave primária e o par é declarado `UNIQUE`.
+
+### Dicionário de dados
+
+#### municipio
+
+| Coluna | Tipo | Nulo? | Chave | Descrição |
 |---|---|---|---|---|
-| ID_Municipio | BIGINT | PK | Sim | Identificador interno do município. |
-| Nome | VARCHAR(100) | — | Sim | Nome do município. |
-| UF | CHAR(2) | — | Sim | Sigla do estado ao qual o município pertence. |
-| Codigo_IBGE | VARCHAR(7) | — | Sim | Código oficial do município no IBGE. |
+| codigo_ibge | text | Não | PK | Código IBGE do município |
+| nome | text | Sim | | Nome do município |
+| uf | char(2) | Sim | | Sigla da unidade da federação |
 
-## 2. ORGAO_PUBLICO
+#### orgao
 
-| Atributo | Tipo de dado | Chave | Obrigatório | Descrição |
+| Coluna | Tipo | Nulo? | Chave | Descrição |
 |---|---|---|---|---|
-| ID_Orgao | BIGINT | PK | Sim | Identificador interno do órgão público. |
-| CNPJ_Orgao | VARCHAR(14) | — | Não | CNPJ do órgão público. |
-| Codigo_Unidade | VARCHAR(30) | — | Sim | Código da unidade administrativa. |
-| Nome_Orgao | VARCHAR(200) | — | Sim | Nome do órgão público. |
-| ID_Municipio | BIGINT | FK | Sim | Identificador do município ao qual o órgão pertence. |
+| codigo_unidade | text | Não | PK | Código da unidade compradora no PNCP |
+| cnpj_orgao | text | Sim | | CNPJ do órgão (14 dígitos, com zeros à esquerda) |
+| razao_social | text | Sim | | Razão social do órgão |
+| nome_unidade | text | Sim | | Nome da unidade compradora |
+| esfera | text | Sim | | Esfera do órgão conforme o PNCP (ex.: F = federal) |
+| poder | text | Sim | | Poder do órgão conforme o PNCP (ex.: E = executivo) |
+| codigo_ibge | text | Sim | FK | Município onde a unidade está localizada |
 
-## 3. CATALOGO_ITEM
+#### fornecedor
 
-| Atributo | Tipo de dado | Chave | Obrigatório | Descrição |
+| Coluna | Tipo | Nulo? | Chave | Descrição |
 |---|---|---|---|---|
-| Codigo_Item_Catalogo | VARCHAR(50) | PK | Sim | Código identificador do item no catálogo. |
-| Material_ou_Servico | VARCHAR(20) | — | Sim | Indica se o item corresponde a material ou serviço. |
-| Material_ou_Servico_Nome | VARCHAR(150) | — | Sim | Nome ou classificação do material ou serviço. |
-| Codigo_PDM | VARCHAR(50) | — | Não | Código do Padrão Descritivo de Materiais, quando aplicável. |
-| Codigo_NCM | VARCHAR(20) | — | Não | Código da Nomenclatura Comum do Mercosul, quando aplicável. |
+| codigo_fornecedor | text | Não | PK | Documento (CPF ou CNPJ) do fornecedor |
+| nome_fornecedor | text | Sim | | Nome do fornecedor |
 
-## 4. CONTRATACAO
+#### catalogo_item
 
-| Atributo | Tipo de dado | Chave | Obrigatório | Descrição |
+| Coluna | Tipo | Nulo? | Chave | Descrição |
 |---|---|---|---|---|
-| ID_Compra | BIGINT | PK | Sim | Identificador interno da contratação. |
-| ID_Contratacao_PNCP | VARCHAR(100) | — | Não | Identificador da contratação no PNCP. |
-| Numero_Controle_PNCP | VARCHAR(60) | — | Sim | Número de controle da contratação no PNCP. |
-| Codigo_Unidade | VARCHAR(30) | — | Sim | Código da unidade responsável pela contratação, preservado conforme o dado de origem. |
-| ID_Orgao | BIGINT | FK | Sim | Identificador do órgão público responsável pela contratação. |
+| codigo_item_catalogo | text | Não | PK | Código do item no catálogo; identifica o mesmo produto ou serviço entre compras |
+| material_ou_servico | char(1) | Sim | | Indica se o item é material ou serviço (ex.: M) |
+| material_ou_servico_nome | text | Sim | | Nome do tipo (ex.: Material) |
+| codigo_pdm | text | Sim | | Código do PDM (Padrão Descritivo de Materiais) |
+| codigo_ncm | text | Sim | | Código NCM (Nomenclatura Comum do Mercosul) |
 
-## 5. FORNECEDOR
+#### contratacao
 
-| Atributo | Tipo de dado | Chave | Obrigatório | Descrição |
+| Coluna | Tipo | Nulo? | Chave | Descrição |
 |---|---|---|---|---|
-| Codigo_Fornecedor | VARCHAR(20) | PK | Sim | Código identificador do fornecedor. |
-| Nome_Fornecedor | VARCHAR(200) | — | Sim | Nome ou razão social do fornecedor. |
+| id_compra | text | Não | PK | Identificador da compra |
+| numero_controle_pncp | text | Sim | UK | Número de controle da contratação no PNCP |
+| ano | int | Sim | | Ano da compra |
+| modalidade | text | Sim | | Modalidade da contratação |
+| objeto_compra | text | Sim | | Descrição do objeto da compra |
+| situacao | text | Sim | | Situação da contratação |
+| valor_total_estimado | numeric(18,2) | Sim | | Valor total estimado |
+| valor_total_homologado | numeric(18,2) | Sim | | Valor total homologado |
+| data_publicacao | timestamp | Sim | | Data de publicação |
+| codigo_unidade | text | Sim | FK | Órgão que realizou a contratação |
 
-## 6. ITEM_CONTRATACAO
+#### item_contratacao
 
-| Atributo | Tipo de dado | Chave | Obrigatório | Descrição |
+| Coluna | Tipo | Nulo? | Chave | Descrição |
 |---|---|---|---|---|
-| ID_Compra_Item | BIGINT | PK | Sim | Identificador do item da contratação. |
-| ID_Compra | BIGINT | FK | Sim | Identificador da contratação à qual o item pertence. |
-| Codigo_Item_Catalogo | VARCHAR(50) | FK | Sim | Código do item correspondente no catálogo. |
-| Codigo_Fornecedor | VARCHAR(20) | FK | Não | Código do fornecedor vencedor do item, quando houver resultado. |
-| Descricao_Resumida | TEXT | — | Sim | Descrição resumida do item contratado. |
-| Quantidade | NUMERIC(15,4) | — | Sim | Quantidade prevista ou solicitada para o item. |
-| Valor_Unitario_Estimado | NUMERIC(15,4) | — | Não | Valor unitário estimado para o item. |
-| Valor_Total | NUMERIC(15,2) | — | Não | Valor total do item conforme informado na fonte de dados. |
-| Quantidade_Resultado | NUMERIC(15,4) | — | Não | Quantidade correspondente ao resultado homologado. |
-| Valor_Unitario_Resultado | NUMERIC(15,4) | — | Não | Valor unitário registrado no resultado homologado. |
-| Valor_Total_Resultado | NUMERIC(15,2) | — | Não | Valor total correspondente ao resultado homologado. |
-| Situacao | VARCHAR(50) | — | Não | Situação do resultado do item. |
-| Data_Resultado | DATE | — | Não | Data de registro do resultado do item. |
+| id_compra_item | text | Não | PK | Identificador do item da compra |
+| id_compra | text | Sim | FK, UK | Contratação à qual o item pertence |
+| numero_item_pncp | int | Sim | UK | Número do item dentro da contratação |
+| descricao_resumida | text | Sim | | Descrição resumida do item |
+| codigo_item_catalogo | text | Sim | FK | Item correspondente no catálogo |
+| unidade_medida | text | Sim | | Unidade de medida (ex.: Unidade) |
+| quantidade | numeric(18,4) | Sim | | Quantidade solicitada |
+| valor_unitario_estimado | numeric(18,4) | Sim | | Preço unitário estimado |
 
----
+#### resultado_item
 
-## 7. Legenda
+| Coluna | Tipo | Nulo? | Chave | Descrição |
+|---|---|---|---|---|
+| id_compra_item | text | Não | PK, FK | Item que recebeu o resultado |
+| codigo_fornecedor | text | Não | PK, FK | Fornecedor do resultado |
+| quantidade_resultado | numeric(18,4) | Sim | | Quantidade homologada |
+| valor_unitario_resultado | numeric(18,4) | Sim | | Preço unitário praticado |
+| valor_total_resultado | numeric(18,4) | Sim | | Valor total do resultado |
+| situacao_item | text | Sim | | Situação do item (ex.: Em andamento) |
+| data_resultado | timestamp | Sim | | Data do resultado |
 
-- **PK (Primary Key):** chave primária, utilizada para identificar unicamente cada registro de uma tabela.
-- **FK (Foreign Key):** chave estrangeira, utilizada para estabelecer o relacionamento entre tabelas.
-- **BIGINT:** tipo numérico inteiro de grande capacidade.
-- **VARCHAR:** tipo de texto com tamanho variável.
-- **CHAR:** tipo de texto com tamanho fixo.
-- **TEXT:** tipo de texto para conteúdos maiores.
-- **NUMERIC:** tipo numérico com precisão decimal.
-- **DATE:** tipo utilizado para armazenar datas.
+### Observações sobre os dados
 
-## 8. Observações
-
-1. Os tipos de dados e tamanhos apresentados são propostas iniciais e deverão ser conferidos com os dados disponibilizados pela API do PNCP.
-2. O atributo Codigo_Unidade foi mantido nas tabelas ORGAO_PUBLICO e CONTRATACAO para preservar a informação original da fonte de dados. Sua possível redundância deverá ser avaliada durante a normalização.
-3. O atributo Valor_Total foi mantido em ITEM_CONTRATACAO para preservar o valor informado pela fonte de dados, mesmo que possa ser calculado a partir da quantidade e do valor unitário.
-4. O modelo considera apenas o fornecedor vencedor de cada item, não registrando os demais fornecedores participantes.
-5. Os atributos relacionados ao resultado do relacionamento FORNECE foram incorporados à tabela ITEM_CONTRATACAO, considerando que cada item poderá possuir, no máximo, um fornecedor vencedor.
-6. Os campos relacionados ao resultado poderão permanecer sem preenchimento quando ainda não houver fornecedor vencedor ou resultado registrado.
+- Os dados carregados são de compras realizadas em Petrolina (PE, código IBGE 2611101). Os órgãos compradores encontrados são federais (esfera `F`), como Embrapa, Univasf, IF Sertão e Codevasf, e não prefeituras.
+- A `esfera` é um dado informado em cada compra e às vezes vem em branco (`N`), por isso o órgão guarda a esfera mais frequente.
+- A view `vw_preco` descarta resultados com preço zero (propostas ainda sem valor) e itens sem código de catálogo.
+- Para comparar preços, o mesmo item deve ser comparado na mesma `unidade_medida`.
