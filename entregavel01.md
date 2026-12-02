@@ -9,7 +9,7 @@ Este documento descreve as alterações feitas no DER, o projeto lógico do banc
 
 ## Alterações feitas no DER
 
-![DER atualizado](docs/DER.png)
+![DER atualizado](Docs/DER.png)
 
 Alterações em relação ao DER conceitual inicial, feitas a partir da implementação no banco e das observações do professor:
 
