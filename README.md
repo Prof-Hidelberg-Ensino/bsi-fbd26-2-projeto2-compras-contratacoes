@@ -12,7 +12,7 @@ Projeto da disciplina de **Fundamentos de Banco de Dados — 2026.2**.
 
 ## Tema
 
-**concentração de fornecedores e diferenças entre valores estimados e contratados nas compras públicas municipais**
+**"concentração de fornecedores, comparação de preços e diferença entre valor estimado e contratado"**
 
 ## Objetivo
 
