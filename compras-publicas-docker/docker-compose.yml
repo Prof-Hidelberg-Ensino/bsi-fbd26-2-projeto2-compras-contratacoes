@@ -1,0 +1,35 @@
+# Dashboard de compras públicas – Postgres + Metabase
+# Uso:  docker compose up -d   →  abrir http://localhost:3000
+services:
+  db:
+    image: postgres:18
+    container_name: compras-publicas-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres        # senha de exemplo (troque se quiser)
+      POSTGRES_DB: "Projeto FBD"
+    volumes:
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro   # carrega o backup na 1ª vez
+      - pgdata:/var/lib/postgresql
+    ports:
+      - "5433:5432"     # 5433 para não brigar com um Postgres já instalado no PC
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d 'Projeto FBD'"]
+      interval: 5s
+      retries: 30
+
+  metabase:
+    image: metabase/metabase:v0.65.8.2   # mesma versão usada para montar o painel
+    container_name: compras-publicas-metabase
+    environment:
+      MB_DB_FILE: /metabase-data/metabase.db
+    volumes:
+      - ./metabase-data:/metabase-data
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
