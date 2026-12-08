@@ -75,11 +75,6 @@ O dashboard foi construído no **Metabase** sobre o banco PostgreSQL, com um fil
 
 Em desenvolvimento.
 
-## LOGS
-
-* *14-09-2026* - foi inserido os códigos utilizado na extração de dados do compras.gov.br de maneira bem comentada.
-* *06-12-2026* - criado o dashboard no Metabase, com a view `vw_precos_limpa` e as consultas de cada painel em `codigo/dashboard/`; esclarecido o escopo dos dados.
-
 ## DADOS
 
 Os arquivos CSV são grandes (~400 MB) e ultrapassam o limite do GitHub, por isso estão hospedados no Google Drive:
