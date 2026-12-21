@@ -9,7 +9,7 @@ Este documento descreve as alterações feitas no DER, o projeto lógico do banc
 
 ## Alterações feitas no DER
 
-![DER atualizado](Docs/DER.png)
+![DER atualizado](../modelagem/DER.png) <!-- [ALTERADO 2026-12 reorganização: caminho atualizado de Docs/DER.png] -->
 
 Alterações em relação ao DER conceitual inicial, feitas a partir da implementação no banco e das observações do professor:
 
@@ -275,12 +275,12 @@ WHERE r.valor_unitario_resultado > 0
 ## Dump do banco de dados
 
 - **Nome do arquivo:** `dump_compras_petrolina.sql`
-- **Local:** pasta `dump/` deste repositório (`dump/dump_compras_petrolina.sql`)
+- **Local:** pasta `data/dump/` deste repositório (`data/dump/dump_compras_petrolina.sql`) <!-- [ALTERADO 2026-12 reorganização: dump/ movido para data/dump/] -->
 - **Conteúdo:** estrutura (tabelas, índices e a view `vw_preco`) e os dados carregados das 7 tabelas, gerado com `pg_dump` (PostgreSQL 18) em formato texto.
 
 Para restaurar em um banco vazio:
 
 ```
 psql -U postgres -c "CREATE DATABASE db_compras"
-psql -U postgres -d db_compras -f dump/dump_compras_petrolina.sql
+psql -U postgres -d db_compras -f data/dump/dump_compras_petrolina.sql
 ```

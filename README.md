@@ -1,128 +1,154 @@
-# Projeto de Banco de Dados — Compras Públicas
+<!-- Revisar campos [PENDÊNCIA] antes de publicar. Base: README público anterior e modelo docente. -->
+<div align="center">
 
-Projeto da disciplina de **Fundamentos de Banco de Dados — 2026.2**.
+# Compras e Contratações Públicas
+
+**Preços, fornecedores e valores estimados e contratados em Pernambuco.**
+
+![Projeto](https://img.shields.io/badge/Projeto-Acadêmico-2563eb?style=flat-square)
+![Semestre](https://img.shields.io/badge/Semestre-2026.2-64748b?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Em_desenvolvimento-orange?style=flat-square)
+
+**Fundamentos de Bancos de Dados — FBD · Equipe 02**  
+Bacharelado em Sistemas de Informação — UFRPE/UAST  
+Professor: [Prof. Hidelberg O. Albuquerque](https://github.com/Prof-Hidelberg-Ensino)
+
+[Visão geral](#visão-geral) • [Resultados](#resultados) • [Materiais](#materiais) • [Documentação](#documentação-e-apresentações) • [Execução](#como-executar) • [Equipe](#equipe) • [Licenciamento](#licença-e-distribuição)
+</div>
+
+---
+
+## Visão geral
+
+Preços, fornecedores e valores estimados e contratados em Pernambuco. Projeto acadêmico com dados públicos, voltado à organização relacional e à exploração de informações do domínio.
+
+### Objetivos
+
+- Comparar preços, concentração de fornecedores e diferenças entre valores estimados e contratados.
+- Documentar o modelo de dados e os procedimentos de tratamento.
+- Disponibilizar os resultados e materiais acadêmicos para consulta, respeitando as condições de uso dos dados.
+
+## Resultados
+
+Indicadores documentados pela equipe no README anterior (não auditados independentemente).
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="200"><h3>🗃️</h3><h2>669.542</h2>Contratações após deduplicação</td>
+    <td align="center" width="200"><h3>📋</h3><h2>23</h2>Tabelas no esquema normalizado</td>
+    <td align="center" width="200"><h3>📊</h3><h2>14</h2>Painéis descritos</td>
+  </tr>
+</table>
+</div>
+
+> [!NOTE]
+> Este projeto foi desenvolvido para fins acadêmicos e possui caráter experimental.
+
+## Materiais
+
+### Fontes de dados
+
+| Fonte / responsável | Cobertura | Acesso | Condições |
+|---|---|---|---|
+| Compras.gov.br / PNCP | 2023–2025; órgãos sediados em Belo Jardim, Caruaru, Petrolina e Recife. | [Portal oficial](https://dadosabertos.compras.gov.br/) | [PENDÊNCIA: condições específicas e data de extração] |
+
+> [!IMPORTANT]
+> Os dados utilizados estão sujeitos às condições de uso e distribuição estabelecidas pelas fontes originais.
+
+### Ferramentas
+
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square)
+![Metabase](https://img.shields.io/badge/Metabase-509EE3?style=flat-square&logo=metabase&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+
+## Documentação e apresentações
+
+| Material | Acesso |
+|---|---|
+| Normalização | [Acessar](database/normalizacao_3fn.sql) |
+| Entregável | [Acessar](docs/entregas/entregavel01.md) |
+| Apresentações e vídeos | [Acessar](docs/apresentacoes/) |
+| Ambiente do painel | [Acessar](Dashboard/Metabase_Docker/) |
+| Documentação (entregas, modelagem, histórico) | [Acessar](docs/) |
+| Dicionário de dados | [Acessar](docs/modelagem/dicionario_de_dados.md) |
+| Resultados por município (Belo Jardim, Caruaru, Petrolina, Recife) | [Acessar](resultados/cidades/) |
+| Dump SQL versionado (ver alerta em MUDANCAS_REORGANIZACAO.md) | [Acessar](data/dump/) |
+| Dados CSV (link informado pela equipe; acesso a confirmar) | [Drive](https://drive.google.com/drive/folders/1uB66dVWEF_OP5Q7iazDXkMDhjmTQ85Gk?usp=drive_link) |
+| Dump SQL (revisar privacidade antes de redistribuir) | [Drive](https://drive.google.com/file/d/17t92u3nogQGu2oqnwKI-XQQuv8ZIAqcq/view?usp=drive_link) |
+| DER | [Imagem](https://github.com/user-attachments/assets/5593468c-7859-4945-bd93-91f07fd8051d) |
+| Outros slides / vídeo da etapa 2 (se não listado acima) | [PENDÊNCIA: conferir com a equipe] |
+
+## Estrutura do repositório
+
+<!-- [ALTERADO 2026-12 reorganização: árvore atualizada para a estrutura final] -->
+
+```text
+.
+├── Dashboard/Metabase_Docker/   # ambiente Metabase + PostgreSQL (docker-compose)
+├── data/
+│   ├── csv/                     # contratacoes_2023..2025.csv (LFS)
+│   └── dump/                    # dumps SQL (revisar privacidade/tamanho)
+├── database/                    # schema.sql e normalizacao_3fn.sql
+├── docs/
+│   ├── entregas/                # entregável 01 e fluxos do projeto
+│   ├── modelagem/               # DER, dicionários, schema PNCP
+│   ├── apresentacoes/           # slides e links de vídeo
+│   └── historico/               # README original
+├── resultados/cidades/          # consultas/resultados por município
+├── scripts/                     # coleta de dados (PNCP)
+├── LICENSE.md
+├── MUDANCAS_REORGANIZACAO.md
+└── README.md
+```
+
+## Como executar
+
+```bash
+git clone https://github.com/Prof-Hidelberg-Ensino/bsi-fbd26-2-projeto2-compras-contratacoes.git
+cd bsi-fbd26-2-projeto2-compras-contratacoes
+```
+
+
+Restaurar o dump em PostgreSQL 17 ou 18. Executar `psql -U postgres -h localhost -d nome_do_banco -v ON_ERROR_STOP=1 -f database/normalizacao_3fn.sql` somente em ambiente de trabalho: o script recria o esquema compras. O link do dump está na documentação acima. [PENDÊNCIA: confirmar acesso e configuração do Metabase].
+
+> [!TIP]
+> Consulte os materiais técnicos para detalhes de carga e configuração. Não utilize credenciais reais em arquivos versionados.
+
+## Limitações e desafios
+
+2025 incompleto; órgãos de várias esferas; códigos de itens genéricos. O painel usa o esquema public, não o normalizado.
 
 ## Equipe
 
-* Jeferson
-* Samuel
-* Renally
-* Henrique
-* Kauan
+<!-- Avatares opcionais: confirmar concordância; preencher perfis e nomes sem inventar. -->
+<table>
+  <tr>
+    <td align="center" width="180"><strong>Jeferson</strong><br><sub>[PENDÊNCIA: contribuição]</sub><br>[PENDÊNCIA: GitHub] · [PENDÊNCIA: LinkedIn]</td>
+    <td align="center" width="180"><strong>Samuel</strong><br><sub>[PENDÊNCIA: contribuição]</sub><br>[PENDÊNCIA: GitHub] · [PENDÊNCIA: LinkedIn]</td>
+    <td align="center" width="180"><strong>Renally</strong><br><sub>[PENDÊNCIA: contribuição]</sub><br>[PENDÊNCIA: GitHub] · [PENDÊNCIA: LinkedIn]</td>
+  </tr>
+  <tr>
+    <td align="center" width="180"><strong>Henrique</strong><br><sub>[PENDÊNCIA: contribuição]</sub><br>[PENDÊNCIA: GitHub] · [PENDÊNCIA: LinkedIn]</td>
+    <td align="center" width="180"><strong>Kauan</strong><br><sub>[PENDÊNCIA: contribuição]</sub><br>[PENDÊNCIA: GitHub] · [PENDÊNCIA: LinkedIn]</td>
+  </tr>
+</table>
 
-## Tema
+## Licença e distribuição
 
-**Concentração de fornecedores, comparação de preços e diferença entre valor estimado e contratado nas contratações públicas de quatro municípios de Pernambuco.**
+[![Licença](https://img.shields.io/badge/Licença-CC_BY--NC_4.0-lightgrey?style=flat-square&logo=creativecommons)](https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br)
 
-## Objetivo
+Todos os itens deste repositório — código-fonte, scripts, dados tratados, resultados, documentação e demais artefatos — são licenciados sob **Creative Commons Atribuição-NãoComercial 4.0 Internacional (CC BY-NC 4.0)**, com atribuição de autoria. Texto completo em [LICENSE.md](LICENSE.md).
 
-Desenvolver um banco de dados relacional a partir de dados reais de compras públicas, utilizando a API de Dados Abertos do Compras.gov.br.
+> [!IMPORTANT]
+> Dados e materiais de terceiros permanecem sujeitos às condições de suas respectivas fontes.
 
-Os dados serão analisados, modelados e implementados utilizando **PostgreSQL**.
+## Como citar
 
-## Escopo e esclarecimento
+Jeferson; Samuel; Renally; Henrique; Kauan. **Compras e Contratações Públicas**. Projeto acadêmico de Fundamentos de Bancos de Dados, sob orientação do Prof. Hidelberg O. Albuquerque. UFRPE/UAST, 2026. [PENDÊNCIA: conferir nomes completos].
 
-O recorte do projeto é **geográfico**: considera as contratações publicadas no PNCP por órgãos sediados em **Belo Jardim, Caruaru, Petrolina e Recife** (Pernambuco), entre **2023 e 2025**.
-
-Por isso, a base não contém apenas prefeituras e órgãos municipais. Ela inclui também órgãos de outras esferas (federal e estadual) localizados nesses municípios, que compram para outras regiões do país. Em Belo Jardim, por exemplo, 101 das 1.371 contratações do recorte são do Instituto Federal de Pernambuco (campus Belo Jardim). Em Recife a presença de órgãos federais é maior (DNIT, UFPE, UFRPE, Justiça Federal e Banco Central, entre outros), o que eleva os valores médios e exige cuidado ao comparar os municípios.
-
-A coluna `esfera` da tabela `contratacoes_pncp` identifica a esfera de cada órgão.
-
-Esclarecimento registrado em 06/12/2026. Os dados, o modelo e o dicionário de dados não foram alterados: o texto passou a descrever com precisão o que a base contém.
-
-## Tecnologias
-
-* PostgreSQL
-* SQL
-* Metabase (dashboard) e Docker
-* API de Dados Abertos do Compras.gov.br
-* GitHub
-* Markdown
-
-## Estrutura
-
-* `docs/` — Documentação
-* `codigo/` — Scripts utilizados no projeto
-* `codigo/dashboard/` — View base e consultas de cada painel do dashboard
-
-## Modelagem conceitual
-<img width="1415" height="809" alt="DER_Compras Públicas" src="https://github.com/user-attachments/assets/5593468c-7859-4945-bd93-91f07fd8051d" />
-
-O modelo foi estruturado a partir da análise exploratória dos dados da API de compras públicas.
-
-## Fonte dos Dados
-
-Os dados utilizados como base para a modelagem conceitual e relacional deste projeto foram extraídos do Portal de Dados Abertos do Governo Federal (Compras.gov.br / PNCP), focando nas contratações e itens consolidados.
-
-* **Repositório oficial de dados:** [API de Dados Abertos do Compras.gov.br](https://dadosabertos.compras.gov.br/swagger-ui/index.html)
-* **Arquivos utilizados:** [`itens_consolidado.csv` (~2,2 GB)](https://drive.google.com/file/d/1v6PT_Fw1UrCvWGsjWfjgIWxY1nN4TXmG/view?usp=drivesdk)
-
-## Dashboard
-
-O dashboard foi construído no **Metabase** sobre o banco PostgreSQL, com um filtro de município e painéis que respondem às 12 perguntas do projeto, além de dois painéis sobre o tema (concentração de fornecedores e valor estimado versus contratado).
-
-* Documentação, como reproduzir e limitações: [`docs/dashboard.md`](docs/dashboard.md)
-* View base e consultas de cada painel: [`codigo/dashboard/`](codigo/dashboard/)
-* Capturas de tela: `docs/img/`
-
-### Limitações dos dados
-
-* Os dados de **2025 estão incompletos** (cerca de metade do ano).
-* Muitos **códigos de catálogo são genéricos** e agrupam itens diferentes, o que pode gerar diferenças de preço muito altas sem indicar sobrepreço.
-* A base **mistura esferas de governo**, como descrito em *Escopo e esclarecimento*.
-
-## Status
-
-Em desenvolvimento.
-
-## DADOS
-
-Os arquivos CSV são grandes (~400 MB) e ultrapassam o limite do GitHub, por isso estão hospedados no Google Drive:
-
-🔗 [Baixar os dados no Google Drive](https://drive.google.com/drive/folders/1uB66dVWEF_OP5Q7iazDXkMDhjmTQ85Gk?usp=drive_link)
-
-Arquivos disponíveis:
-
-* `contratacoes_2023.csv`
-* `contratacoes_2024.csv`
-* `contratacoes_2025.csv`
-* `itens_contratacoes_2023.csv`
-* `Itens_contratacoes_2024.csv`
-* `Itens_contratacoes_2025.csv`
-
-## Dump do Banco de Dados
-
-O backup completo do banco de dados, contendo a estrutura e os dados importados.
-
-* **Arquivo:** banco_compras_publicas.sql
-* **Formato:** SQL (Plain)
-* **Tamanho:** aproximadamente 2,8 GB
-* **Link do Dump:** [Google Drive](https://drive.google.com/file/d/17t92u3nogQGu2oqnwKI-XQQuv8ZIAqcq/view?usp=drive_link)
-
-## Normalização (3FN)
-
-O script [`database/normalizacao_3fn.sql`](database/normalizacao_3fn.sql) transforma as duas tabelas do dump (`contratacoes_pncp` e `itens_pncp`) em 23 tabelas na Terceira Forma Normal, criadas no schema `compras`. As tabelas originais, no schema `public`, não são alteradas.
-
-### O que o script faz
-
-* Remove as linhas duplicadas do dump (de 727.645 para 669.542 contratações).
-* Separa em tabelas próprias os dados que se repetiam: órgão, unidade, município, fornecedor, item de catálogo, PDM e os pares código/nome (modalidade, modo de disputa, amparo legal etc.).
-* Declara as chaves primárias, as chaves estrangeiras e as chaves candidatas (`UNIQUE`).
-* Cria a view `compras.vw_item_completo`, que junta tudo de volta em uma tabela larga para consulta.
-
-### Como executar
-
-1. Restaure o dump acima em um banco PostgreSQL (versão 17 ou 18).
-2. Rode o script nesse banco:
-
-```
-psql -U postgres -h localhost -d nome_do_banco -v ON_ERROR_STOP=1 -f database/normalizacao_3fn.sql
-```
-
-Também é possível abrir o arquivo no Query Tool do pgAdmin e apertar F5. A execução leva cerca de 20 minutos. O script roda em uma única transação e pode ser executado mais de uma vez: ele apaga e recria o schema `compras`.
-
-### Observações
-
-* Os itens sem contratação correspondente no dump (405.345 linhas) não são carregados.
-* Os valores totais informados pelo órgão foram mantidos, porque em parte das linhas eles diferem do valor calculado (quantidade × valor unitário).
-* O dashboard consulta as tabelas originais do schema `public` por meio da view `vw_precos_limpa`, e não o schema normalizado `compras`.
+---
+<div align="center">
+<sub>Projeto acadêmico desenvolvido no âmbito das atividades de ensino.</sub>
+</div>
