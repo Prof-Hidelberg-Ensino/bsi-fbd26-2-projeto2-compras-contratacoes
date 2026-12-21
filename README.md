@@ -1,4 +1,3 @@
-<!-- Revisar campos [PENDÊNCIA] antes de publicar. Base: README público anterior e modelo docente. -->
 <div align="center">
 
 # Compras e Contratações Públicas
@@ -7,7 +6,6 @@
 
 ![Projeto](https://img.shields.io/badge/Projeto-Acadêmico-2563eb?style=flat-square)
 ![Semestre](https://img.shields.io/badge/Semestre-2026.2-64748b?style=flat-square)
-![Status](https://img.shields.io/badge/Status-Em_desenvolvimento-orange?style=flat-square)
 
 **Fundamentos de Bancos de Dados — FBD · Equipe 02**  
 Bacharelado em Sistemas de Informação — UFRPE/UAST  
@@ -51,7 +49,7 @@ Indicadores documentados pela equipe no README anterior (não auditados independ
 
 | Fonte / responsável | Cobertura | Acesso | Condições |
 |---|---|---|---|
-| Compras.gov.br / PNCP | 2023–2025; órgãos sediados em Belo Jardim, Caruaru, Petrolina e Recife. | [Portal oficial](https://dadosabertos.compras.gov.br/) | [PENDÊNCIA: condições específicas e data de extração] |
+| Compras.gov.br / PNCP | 2023–2025; órgãos sediados em Belo Jardim, Caruaru, Petrolina e Recife. | [Portal oficial](https://dadosabertos.compras.gov.br/) | NI |
 
 > [!IMPORTANT]
 > Os dados utilizados estão sujeitos às condições de uso e distribuição estabelecidas pelas fontes originais.
@@ -75,10 +73,9 @@ Indicadores documentados pela equipe no README anterior (não auditados independ
 | Dicionário de dados | [Acessar](docs/modelagem/dicionario_de_dados.md) |
 | Resultados por município (Belo Jardim, Caruaru, Petrolina, Recife) | [Acessar](resultados/cidades/) |
 | Dump SQL versionado (ver alerta em MUDANCAS_REORGANIZACAO.md) | [Acessar](data/dump/) |
-| Dados CSV (link informado pela equipe; acesso a confirmar) | [Drive](https://drive.google.com/drive/folders/1uB66dVWEF_OP5Q7iazDXkMDhjmTQ85Gk?usp=drive_link) |
+| Dados CSV (link informado pela equipe) | [Drive](https://drive.google.com/drive/folders/1uB66dVWEF_OP5Q7iazDXkMDhjmTQ85Gk?usp=drive_link) |
 | Dump SQL (revisar privacidade antes de redistribuir) | [Drive](https://drive.google.com/file/d/17t92u3nogQGu2oqnwKI-XQQuv8ZIAqcq/view?usp=drive_link) |
 | DER | [Imagem](https://github.com/user-attachments/assets/5593468c-7859-4945-bd93-91f07fd8051d) |
-| Outros slides / vídeo da etapa 2 (se não listado acima) | [PENDÊNCIA: conferir com a equipe] |
 
 ## Estrutura do repositório
 
@@ -111,7 +108,7 @@ cd bsi-fbd26-2-projeto2-compras-contratacoes
 ```
 
 
-Restaurar o dump em PostgreSQL 17 ou 18. Executar `psql -U postgres -h localhost -d nome_do_banco -v ON_ERROR_STOP=1 -f database/normalizacao_3fn.sql` somente em ambiente de trabalho: o script recria o esquema compras. O link do dump está na documentação acima. [PENDÊNCIA: confirmar acesso e configuração do Metabase].
+Restaurar o dump em PostgreSQL 17 ou 18. Executar `psql -U postgres -h localhost -d nome_do_banco -v ON_ERROR_STOP=1 -f database/normalizacao_3fn.sql` somente em ambiente de trabalho: o script recria o esquema compras. O link do dump está na documentação acima.
 
 > [!TIP]
 > Consulte os materiais técnicos para detalhes de carga e configuração. Não utilize credenciais reais em arquivos versionados.
@@ -122,16 +119,15 @@ Restaurar o dump em PostgreSQL 17 ou 18. Executar `psql -U postgres -h localhost
 
 ## Equipe
 
-<!-- Avatares opcionais: confirmar concordância; preencher perfis e nomes sem inventar. -->
 <table>
   <tr>
-    <td align="center" width="180"><strong>Jeferson</strong><br><sub>[PENDÊNCIA: contribuição]</sub><br>[PENDÊNCIA: GitHub] · [PENDÊNCIA: LinkedIn]</td>
-    <td align="center" width="180"><strong>Samuel</strong><br><sub>[PENDÊNCIA: contribuição]</sub><br>[PENDÊNCIA: GitHub] · [PENDÊNCIA: LinkedIn]</td>
-    <td align="center" width="180"><strong>Renally</strong><br><sub>[PENDÊNCIA: contribuição]</sub><br>[PENDÊNCIA: GitHub] · [PENDÊNCIA: LinkedIn]</td>
+    <td align="center" width="180"><a href="https://github.com/PedroHRMM"><img src="https://github.com/PedroHRMM.png?size=120" width="90" alt="Foto de Pedro Henrique"></a><br><strong>Pedro Henrique</strong><br><a href="https://github.com/PedroHRMM">GitHub</a> · <a href="https://www.linkedin.com/in/pedro-henrique-38718b1b3/">LinkedIn</a></td>
+    <td align="center" width="180"><a href="https://github.com/jegue-de-troia"><img src="https://github.com/jegue-de-troia.png?size=120" width="90" alt="Foto de Jeferson"></a><br><strong>Jeferson</strong><br><a href="https://github.com/jegue-de-troia">GitHub</a> · <a href="https://lnkd.in/p/daA6zaHj">LinkedIn</a></td>
+    <td align="center" width="180"><a href="https://github.com/FilipeAraujo-exe"><img src="https://github.com/FilipeAraujo-exe.png?size=120" width="90" alt="Foto de Filipe Araújo"></a><br><strong>Filipe Araújo</strong><br><a href="https://github.com/FilipeAraujo-exe">GitHub</a> · <a href="https://www.linkedin.com/in/filipe-ara%C3%BAjo-423a612a0/">LinkedIn</a></td>
   </tr>
   <tr>
-    <td align="center" width="180"><strong>Henrique</strong><br><sub>[PENDÊNCIA: contribuição]</sub><br>[PENDÊNCIA: GitHub] · [PENDÊNCIA: LinkedIn]</td>
-    <td align="center" width="180"><strong>Kauan</strong><br><sub>[PENDÊNCIA: contribuição]</sub><br>[PENDÊNCIA: GitHub] · [PENDÊNCIA: LinkedIn]</td>
+    <td align="center" width="180"><a href="https://github.com/RenallyNunes"><img src="https://github.com/RenallyNunes.png?size=120" width="90" alt="Foto de Renally Nunes"></a><br><strong>Renally Nunes</strong><br><a href="https://github.com/RenallyNunes">GitHub</a> · <a href="https://www.linkedin.com/in/renally-nunes-227a8b2b4/">LinkedIn</a></td>
+    <td align="center" width="180"><a href="https://github.com/samuelport12"><img src="https://github.com/samuelport12.png?size=120" width="90" alt="Foto de Samuel Portugal"></a><br><strong>Samuel Portugal</strong><br><a href="https://github.com/samuelport12">GitHub</a> · <a href="https://www.linkedin.com/in/samuel-portugal-b20268334/">LinkedIn</a></td>
   </tr>
 </table>
 
@@ -146,7 +142,7 @@ Todos os itens deste repositório — código-fonte, scripts, dados tratados, re
 
 ## Como citar
 
-Jeferson; Samuel; Renally; Henrique; Kauan. **Compras e Contratações Públicas**. Projeto acadêmico de Fundamentos de Bancos de Dados, sob orientação do Prof. Hidelberg O. Albuquerque. UFRPE/UAST, 2026. [PENDÊNCIA: conferir nomes completos].
+Pedro Henrique; Jeferson; Filipe Araújo; Renally Nunes; Samuel Portugal. **Compras e Contratações Públicas**. Projeto acadêmico de Fundamentos de Bancos de Dados, sob orientação do Prof. Hidelberg O. Albuquerque. UFRPE/UAST, 2026.
 
 ---
 <div align="center">
